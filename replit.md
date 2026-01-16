@@ -68,3 +68,30 @@ The application is designed to work with Danawa automotive sales data:
 - `wouter`: Client-side routing
 - `date-fns`: Date formatting
 - `lucide-react`: Icon library
+
+## Netlify Deployment
+
+This application is configured for Netlify deployment with serverless functions.
+
+### Configuration Files
+- **`netlify.toml`**: Build settings, redirects, and functions configuration
+- **`netlify/functions/`**: Serverless API functions
+  - `months.ts`: Returns available data months
+  - `radar.ts`: Returns radar data with month/nation filters
+
+### Deployment Steps
+1. Connect your GitHub repository to Netlify
+2. Netlify will auto-detect `netlify.toml` configuration
+3. Build command: `npx tsx script/build-netlify.ts`
+4. Publish directory: `dist/public/`
+5. Functions directory: `netlify/functions/`
+
+### API Redirects
+- `/api/months` → `/.netlify/functions/months`
+- `/api/radar` → `/.netlify/functions/radar`
+
+### Environment Variables (Netlify)
+No environment variables required for the MVP (sample data is generated in-memory).
+
+For production with real data:
+- `DATABASE_URL`: PostgreSQL connection string (if integrating Supabase/Neon)
